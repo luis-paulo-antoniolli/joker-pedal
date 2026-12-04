@@ -1,0 +1,13 @@
+# simulation artifacts (regenerable)
+sim/out/
+sim/ltspice/*.raw
+sim/ltspice/*.log
+
+# workspace duplicates of hardware/
+hardware_r10/
+Pedal_DSP_guitarra_RP2040_r10 (1).zip
+Pedal_DSP_guitarra_RP2040_netlist (1).json
+
+# python
+__pycache__/
+*.pyc

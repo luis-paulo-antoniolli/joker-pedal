@@ -1,0 +1,3433 @@
+{
+  "nets": {
+    "GND": {
+      "class": "ground",
+      "pins": [
+        {
+          "designator": "J1",
+          "pad": "1",
+          "signal": "GND",
+          "electricalType": "ground"
+        },
+        {
+          "designator": "J1",
+          "pad": "12",
+          "signal": "GND",
+          "electricalType": "ground"
+        },
+        {
+          "designator": "J1",
+          "pad": "13",
+          "signal": "SHELL",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "J1",
+          "pad": "14",
+          "signal": "SHELL",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R5",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R6",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U1",
+          "pad": "19",
+          "signal": "TESTEN",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U1",
+          "pad": "57",
+          "signal": "GND",
+          "electricalType": "ground"
+        },
+        {
+          "designator": "U2",
+          "pad": "4",
+          "signal": "GND",
+          "electricalType": "ground"
+        },
+        {
+          "designator": "U3",
+          "pad": "2",
+          "signal": "AGND",
+          "electricalType": "ground"
+        },
+        {
+          "designator": "U3",
+          "pad": "5",
+          "signal": "DGND",
+          "electricalType": "ground"
+        },
+        {
+          "designator": "U3",
+          "pad": "10",
+          "signal": "MD0",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U3",
+          "pad": "11",
+          "signal": "MD1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U3",
+          "pad": "12",
+          "signal": "FMT",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U4",
+          "pad": "3",
+          "signal": "CPGND",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U4",
+          "pad": "9",
+          "signal": "AGND",
+          "electricalType": "ground"
+        },
+        {
+          "designator": "U4",
+          "pad": "19",
+          "signal": "DGND",
+          "electricalType": "ground"
+        },
+        {
+          "designator": "U4",
+          "pad": "12",
+          "signal": "SCK",
+          "electricalType": "input"
+        },
+        {
+          "designator": "U4",
+          "pad": "11",
+          "signal": "FLT",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U4",
+          "pad": "10",
+          "signal": "DEMP",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U4",
+          "pad": "16",
+          "signal": "FMT",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U5",
+          "pad": "2",
+          "signal": "GND",
+          "electricalType": "ground"
+        },
+        {
+          "designator": "U6",
+          "pad": "4",
+          "signal": "VSS",
+          "electricalType": "ground"
+        },
+        {
+          "designator": "Y1",
+          "pad": "2",
+          "signal": "GND",
+          "electricalType": "ground"
+        },
+        {
+          "designator": "Y1",
+          "pad": "4",
+          "signal": "GND",
+          "electricalType": "ground"
+        },
+        {
+          "designator": "C14",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C15",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C1",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C2",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C3",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C4",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C5",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C6",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C7",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C8",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C9",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C10",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C11",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C12",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C13",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C16",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C17",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C18",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C19",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C20",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C21",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C22",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C24",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C25",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C26",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C28",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C29",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C31",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C32",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R8",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R10",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "SW1",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "SW2",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "J4",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "input"
+        },
+        {
+          "designator": "J5",
+          "pad": "5",
+          "signal": "5",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "J2",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "J3",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "V5": {
+      "class": "power",
+      "pins": [
+        {
+          "designator": "J1",
+          "pad": "2",
+          "signal": "VBUS",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "J1",
+          "pad": "11",
+          "signal": "VBUS",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U5",
+          "pad": "1",
+          "signal": "VIN",
+          "electricalType": "input"
+        },
+        {
+          "designator": "U5",
+          "pad": "3",
+          "signal": "EN",
+          "electricalType": "input"
+        },
+        {
+          "designator": "C16",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U3",
+          "pad": "3",
+          "signal": "VCC",
+          "electricalType": "power"
+        },
+        {
+          "designator": "C18",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C19",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U6",
+          "pad": "8",
+          "signal": "VDD",
+          "electricalType": "power"
+        },
+        {
+          "designator": "C31",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R9",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "V3V3": {
+      "class": "power",
+      "pins": [
+        {
+          "designator": "U5",
+          "pad": "5",
+          "signal": "VOUT",
+          "electricalType": "output"
+        },
+        {
+          "designator": "C17",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U1",
+          "pad": "1",
+          "signal": "IOVDD",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U1",
+          "pad": "10",
+          "signal": "IOVDD",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U1",
+          "pad": "22",
+          "signal": "IOVDD",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U1",
+          "pad": "33",
+          "signal": "IOVDD",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U1",
+          "pad": "42",
+          "signal": "IOVDD",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U1",
+          "pad": "49",
+          "signal": "IOVDD",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U1",
+          "pad": "43",
+          "signal": "ADC_AVDD",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U1",
+          "pad": "48",
+          "signal": "USB_VDD",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U1",
+          "pad": "44",
+          "signal": "VREG_IN",
+          "electricalType": "io"
+        },
+        {
+          "designator": "C1",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C2",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C3",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C4",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C5",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C6",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C7",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C8",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C12",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U2",
+          "pad": "8",
+          "signal": "VCC",
+          "electricalType": "power"
+        },
+        {
+          "designator": "C13",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U3",
+          "pad": "4",
+          "signal": "VDD",
+          "electricalType": "power"
+        },
+        {
+          "designator": "C20",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U4",
+          "pad": "1",
+          "signal": "CPVDD",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U4",
+          "pad": "8",
+          "signal": "AVDD",
+          "electricalType": "power"
+        },
+        {
+          "designator": "U4",
+          "pad": "20",
+          "signal": "DVDD",
+          "electricalType": "power"
+        },
+        {
+          "designator": "U4",
+          "pad": "17",
+          "signal": "XSMT",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C24",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C25",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C26",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "J5",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "V1V1": {
+      "class": "power",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "45",
+          "signal": "VREG_VOUT",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U1",
+          "pad": "23",
+          "signal": "DVDD",
+          "electricalType": "power"
+        },
+        {
+          "designator": "U1",
+          "pad": "50",
+          "signal": "DVDD",
+          "electricalType": "power"
+        },
+        {
+          "designator": "C9",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C10",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C11",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "XTAL_IN": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "20",
+          "signal": "XIN",
+          "electricalType": "input"
+        },
+        {
+          "designator": "Y1",
+          "pad": "1",
+          "signal": "OSC1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C14",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "XTAL_OUT": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "21",
+          "signal": "XOUT",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R1",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "XTAL_OUT_R": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "R1",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "Y1",
+          "pad": "3",
+          "signal": "OSC2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C15",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "USB_DP_C": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "J1",
+          "pad": "6",
+          "signal": "DP1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "J1",
+          "pad": "8",
+          "signal": "DP2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R2",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "USB_DP": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "R2",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U1",
+          "pad": "47",
+          "signal": "USB_DP",
+          "electricalType": "io"
+        }
+      ]
+    },
+    "USB_DN_C": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "J1",
+          "pad": "7",
+          "signal": "DN1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "J1",
+          "pad": "5",
+          "signal": "DN2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R3",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "USB_DN": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "R3",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U1",
+          "pad": "46",
+          "signal": "USB_DM",
+          "electricalType": "io"
+        }
+      ]
+    },
+    "CC1": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "J1",
+          "pad": "4",
+          "signal": "CC1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R5",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "CC2": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "J1",
+          "pad": "10",
+          "signal": "CC2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R6",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "QSPI_SS": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "56",
+          "signal": "QSPI_SS",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U2",
+          "pad": "1",
+          "signal": "CS#",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R4",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "BOOT_SW": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "R4",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "SW1",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "QSPI_SD1": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "55",
+          "signal": "QSPI_SD1",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U2",
+          "pad": "2",
+          "signal": "DO/IO1",
+          "electricalType": "output"
+        }
+      ]
+    },
+    "QSPI_SD2": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "54",
+          "signal": "QSPI_SD2",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U2",
+          "pad": "3",
+          "signal": "WP#/IO2",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "QSPI_SD0": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "53",
+          "signal": "QSPI_SD0",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U2",
+          "pad": "5",
+          "signal": "DI/IO0",
+          "electricalType": "input"
+        }
+      ]
+    },
+    "QSPI_SCLK": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "52",
+          "signal": "QSPI_SCLK",
+          "electricalType": "output"
+        },
+        {
+          "designator": "U2",
+          "pad": "6",
+          "signal": "CLK",
+          "electricalType": "input"
+        }
+      ]
+    },
+    "QSPI_SD3": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "51",
+          "signal": "QSPI_SD3",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U2",
+          "pad": "7",
+          "signal": "HOLD#/RESET#/IO3",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "RUN": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "26",
+          "signal": "RUN",
+          "electricalType": "input"
+        },
+        {
+          "designator": "SW2",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "SWCLK": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "24",
+          "signal": "SWCLK",
+          "electricalType": "output"
+        },
+        {
+          "designator": "J4",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "input"
+        }
+      ]
+    },
+    "SWDIO": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "25",
+          "signal": "SWD",
+          "electricalType": "io"
+        },
+        {
+          "designator": "J4",
+          "pad": "3",
+          "signal": "3",
+          "electricalType": "input"
+        }
+      ]
+    },
+    "MCLK": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "11",
+          "signal": "GPIO8",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U3",
+          "pad": "6",
+          "signal": "SCKI",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "ADC_DOUT": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "12",
+          "signal": "GPIO9",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U3",
+          "pad": "9",
+          "signal": "DOUT",
+          "electricalType": "output"
+        }
+      ]
+    },
+    "BCK": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "13",
+          "signal": "GPIO10",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U3",
+          "pad": "8",
+          "signal": "BCK",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U4",
+          "pad": "13",
+          "signal": "BCK",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "LRCK": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "14",
+          "signal": "GPIO11",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U3",
+          "pad": "7",
+          "signal": "LRCK",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U4",
+          "pad": "15",
+          "signal": "LRCK",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "DAC_DIN": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "15",
+          "signal": "GPIO12",
+          "electricalType": "io"
+        },
+        {
+          "designator": "U4",
+          "pad": "14",
+          "signal": "DIN",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "KNOB1": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "38",
+          "signal": "GPIO26_ADC0",
+          "electricalType": "io"
+        },
+        {
+          "designator": "J5",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "KNOB2": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "39",
+          "signal": "GPIO27_ADC1",
+          "electricalType": "io"
+        },
+        {
+          "designator": "J5",
+          "pad": "3",
+          "signal": "3",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "KNOB3": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U1",
+          "pad": "40",
+          "signal": "GPIO28_ADC2",
+          "electricalType": "io"
+        },
+        {
+          "designator": "J5",
+          "pad": "4",
+          "signal": "4",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "IN_TIP": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "J2",
+          "pad": "4",
+          "signal": "4",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "J2",
+          "pad": "5",
+          "signal": "5",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C33",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "IN_AC": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "C33",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R11",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U6",
+          "pad": "3",
+          "signal": "VINA+",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "BIAS": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "R9",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R10",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C32",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R11",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U6",
+          "pad": "5",
+          "signal": "VINB+",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "OPA_OUT": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U6",
+          "pad": "1",
+          "signal": "VOUTA",
+          "electricalType": "output"
+        },
+        {
+          "designator": "U6",
+          "pad": "2",
+          "signal": "VINA-",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R12",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "OPB_OUT": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U6",
+          "pad": "6",
+          "signal": "VINB-",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U6",
+          "pad": "7",
+          "signal": "VOUTB",
+          "electricalType": "output"
+        }
+      ]
+    },
+    "ADC_IN_R": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "R12",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C23",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "ADC_IN": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "C23",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "U3",
+          "pad": "13",
+          "signal": "VINL",
+          "electricalType": "input"
+        },
+        {
+          "designator": "U3",
+          "pad": "14",
+          "signal": "VINR",
+          "electricalType": "input"
+        }
+      ]
+    },
+    "ADC_VREF": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U3",
+          "pad": "1",
+          "signal": "VREF",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C21",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C22",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "DAC_CAPP": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U4",
+          "pad": "2",
+          "signal": "CAPP",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C27",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "DAC_CAPM": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U4",
+          "pad": "4",
+          "signal": "CAPM",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C27",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "DAC_VNEG": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U4",
+          "pad": "5",
+          "signal": "VNEG",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C28",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "DAC_LDOO": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U4",
+          "pad": "18",
+          "signal": "LDOO",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C29",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "DAC_OUTL": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "U4",
+          "pad": "6",
+          "signal": "OUTL",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R7",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "DAC_DIV": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "R7",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "R8",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "C30",
+          "pad": "1",
+          "signal": "1",
+          "electricalType": "passive"
+        }
+      ]
+    },
+    "OUT_TIP": {
+      "class": "signal",
+      "pins": [
+        {
+          "designator": "C30",
+          "pad": "2",
+          "signal": "2",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "J3",
+          "pad": "4",
+          "signal": "4",
+          "electricalType": "passive"
+        },
+        {
+          "designator": "J3",
+          "pad": "5",
+          "signal": "5",
+          "electricalType": "passive"
+        }
+      ]
+    }
+  },
+  "parts": {
+    "U1": {
+      "id": "U1",
+      "type": "microcontroller",
+      "mpn": "RP2040",
+      "value": "RP2040",
+      "package": "LQFN-56(7x7)",
+      "pads": {
+        "1": {
+          "signal": "IOVDD",
+          "net": "V3V3",
+          "electricalType": "io"
+        },
+        "2": {
+          "signal": "GPIO0",
+          "net": null,
+          "electricalType": "io"
+        },
+        "3": {
+          "signal": "GPIO1",
+          "net": null,
+          "electricalType": "io"
+        },
+        "4": {
+          "signal": "GPIO2",
+          "net": null,
+          "electricalType": "io"
+        },
+        "5": {
+          "signal": "GPIO3",
+          "net": null,
+          "electricalType": "io"
+        },
+        "6": {
+          "signal": "GPIO4",
+          "net": null,
+          "electricalType": "io"
+        },
+        "7": {
+          "signal": "GPIO5",
+          "net": null,
+          "electricalType": "io"
+        },
+        "8": {
+          "signal": "GPIO6",
+          "net": null,
+          "electricalType": "io"
+        },
+        "9": {
+          "signal": "GPIO7",
+          "net": null,
+          "electricalType": "io"
+        },
+        "10": {
+          "signal": "IOVDD",
+          "net": "V3V3",
+          "electricalType": "io"
+        },
+        "11": {
+          "signal": "GPIO8",
+          "net": "MCLK",
+          "electricalType": "io"
+        },
+        "12": {
+          "signal": "GPIO9",
+          "net": "ADC_DOUT",
+          "electricalType": "io"
+        },
+        "13": {
+          "signal": "GPIO10",
+          "net": "BCK",
+          "electricalType": "io"
+        },
+        "14": {
+          "signal": "GPIO11",
+          "net": "LRCK",
+          "electricalType": "io"
+        },
+        "15": {
+          "signal": "GPIO12",
+          "net": "DAC_DIN",
+          "electricalType": "io"
+        },
+        "16": {
+          "signal": "GPIO13",
+          "net": null,
+          "electricalType": "io"
+        },
+        "17": {
+          "signal": "GPIO14",
+          "net": null,
+          "electricalType": "io"
+        },
+        "18": {
+          "signal": "GPIO15",
+          "net": null,
+          "electricalType": "io"
+        },
+        "19": {
+          "signal": "TESTEN",
+          "net": "GND",
+          "electricalType": "passive"
+        },
+        "20": {
+          "signal": "XIN",
+          "net": "XTAL_IN",
+          "electricalType": "input"
+        },
+        "21": {
+          "signal": "XOUT",
+          "net": "XTAL_OUT",
+          "electricalType": "passive"
+        },
+        "22": {
+          "signal": "IOVDD",
+          "net": "V3V3",
+          "electricalType": "io"
+        },
+        "23": {
+          "signal": "DVDD",
+          "net": "V1V1",
+          "electricalType": "power"
+        },
+        "24": {
+          "signal": "SWCLK",
+          "net": "SWCLK",
+          "electricalType": "output"
+        },
+        "25": {
+          "signal": "SWD",
+          "net": "SWDIO",
+          "electricalType": "io"
+        },
+        "26": {
+          "signal": "RUN",
+          "net": "RUN",
+          "electricalType": "input"
+        },
+        "27": {
+          "signal": "GPIO16",
+          "net": null,
+          "electricalType": "io"
+        },
+        "28": {
+          "signal": "GPIO17",
+          "net": null,
+          "electricalType": "io"
+        },
+        "29": {
+          "signal": "GPIO18",
+          "net": null,
+          "electricalType": "io"
+        },
+        "30": {
+          "signal": "GPIO19",
+          "net": null,
+          "electricalType": "io"
+        },
+        "31": {
+          "signal": "GPIO20",
+          "net": null,
+          "electricalType": "io"
+        },
+        "32": {
+          "signal": "GPIO21",
+          "net": null,
+          "electricalType": "io"
+        },
+        "33": {
+          "signal": "IOVDD",
+          "net": "V3V3",
+          "electricalType": "io"
+        },
+        "34": {
+          "signal": "GPIO22",
+          "net": null,
+          "electricalType": "io"
+        },
+        "35": {
+          "signal": "GPIO23",
+          "net": null,
+          "electricalType": "io"
+        },
+        "36": {
+          "signal": "GPIO24",
+          "net": null,
+          "electricalType": "io"
+        },
+        "37": {
+          "signal": "GPIO25",
+          "net": null,
+          "electricalType": "io"
+        },
+        "38": {
+          "signal": "GPIO26_ADC0",
+          "net": "KNOB1",
+          "electricalType": "io"
+        },
+        "39": {
+          "signal": "GPIO27_ADC1",
+          "net": "KNOB2",
+          "electricalType": "io"
+        },
+        "40": {
+          "signal": "GPIO28_ADC2",
+          "net": "KNOB3",
+          "electricalType": "io"
+        },
+        "41": {
+          "signal": "GPIO29_ADC3",
+          "net": null,
+          "electricalType": "io"
+        },
+        "42": {
+          "signal": "IOVDD",
+          "net": "V3V3",
+          "electricalType": "io"
+        },
+        "43": {
+          "signal": "ADC_AVDD",
+          "net": "V3V3",
+          "electricalType": "io"
+        },
+        "44": {
+          "signal": "VREG_IN",
+          "net": "V3V3",
+          "electricalType": "io"
+        },
+        "45": {
+          "signal": "VREG_VOUT",
+          "net": "V1V1",
+          "electricalType": "io"
+        },
+        "46": {
+          "signal": "USB_DM",
+          "net": "USB_DN",
+          "electricalType": "io"
+        },
+        "47": {
+          "signal": "USB_DP",
+          "net": "USB_DP",
+          "electricalType": "io"
+        },
+        "48": {
+          "signal": "USB_VDD",
+          "net": "V3V3",
+          "electricalType": "io"
+        },
+        "49": {
+          "signal": "IOVDD",
+          "net": "V3V3",
+          "electricalType": "io"
+        },
+        "50": {
+          "signal": "DVDD",
+          "net": "V1V1",
+          "electricalType": "power"
+        },
+        "51": {
+          "signal": "QSPI_SD3",
+          "net": "QSPI_SD3",
+          "electricalType": "io"
+        },
+        "52": {
+          "signal": "QSPI_SCLK",
+          "net": "QSPI_SCLK",
+          "electricalType": "output"
+        },
+        "53": {
+          "signal": "QSPI_SD0",
+          "net": "QSPI_SD0",
+          "electricalType": "io"
+        },
+        "54": {
+          "signal": "QSPI_SD2",
+          "net": "QSPI_SD2",
+          "electricalType": "io"
+        },
+        "55": {
+          "signal": "QSPI_SD1",
+          "net": "QSPI_SD1",
+          "electricalType": "io"
+        },
+        "56": {
+          "signal": "QSPI_SS",
+          "net": "QSPI_SS",
+          "electricalType": "io"
+        },
+        "57": {
+          "signal": "GND",
+          "net": "GND",
+          "electricalType": "ground"
+        }
+      }
+    },
+    "U2": {
+      "id": "U2",
+      "type": "ic",
+      "mpn": "W25Q16JVSNIQ",
+      "value": "W25Q16JVSNIQ",
+      "package": "SOIC-8",
+      "pads": {
+        "1": {
+          "signal": "CS#",
+          "net": "QSPI_SS",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "DO/IO1",
+          "net": "QSPI_SD1",
+          "electricalType": "output"
+        },
+        "3": {
+          "signal": "WP#/IO2",
+          "net": "QSPI_SD2",
+          "electricalType": "passive"
+        },
+        "4": {
+          "signal": "GND",
+          "net": "GND",
+          "electricalType": "ground"
+        },
+        "5": {
+          "signal": "DI/IO0",
+          "net": "QSPI_SD0",
+          "electricalType": "input"
+        },
+        "6": {
+          "signal": "CLK",
+          "net": "QSPI_SCLK",
+          "electricalType": "input"
+        },
+        "7": {
+          "signal": "HOLD#/RESET#/IO3",
+          "net": "QSPI_SD3",
+          "electricalType": "passive"
+        },
+        "8": {
+          "signal": "VCC",
+          "net": "V3V3",
+          "electricalType": "power"
+        }
+      }
+    },
+    "U3": {
+      "id": "U3",
+      "type": "ic",
+      "mpn": "PCM1808PWR",
+      "value": "PCM1808PWR",
+      "package": "TSSOP-14",
+      "pads": {
+        "1": {
+          "signal": "VREF",
+          "net": "ADC_VREF",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "AGND",
+          "net": "GND",
+          "electricalType": "ground"
+        },
+        "3": {
+          "signal": "VCC",
+          "net": "V5",
+          "electricalType": "power"
+        },
+        "4": {
+          "signal": "VDD",
+          "net": "V3V3",
+          "electricalType": "power"
+        },
+        "5": {
+          "signal": "DGND",
+          "net": "GND",
+          "electricalType": "ground"
+        },
+        "6": {
+          "signal": "SCKI",
+          "net": "MCLK",
+          "electricalType": "passive"
+        },
+        "7": {
+          "signal": "LRCK",
+          "net": "LRCK",
+          "electricalType": "passive"
+        },
+        "8": {
+          "signal": "BCK",
+          "net": "BCK",
+          "electricalType": "passive"
+        },
+        "9": {
+          "signal": "DOUT",
+          "net": "ADC_DOUT",
+          "electricalType": "output"
+        },
+        "10": {
+          "signal": "MD0",
+          "net": "GND",
+          "electricalType": "passive"
+        },
+        "11": {
+          "signal": "MD1",
+          "net": "GND",
+          "electricalType": "passive"
+        },
+        "12": {
+          "signal": "FMT",
+          "net": "GND",
+          "electricalType": "passive"
+        },
+        "13": {
+          "signal": "VINL",
+          "net": "ADC_IN",
+          "electricalType": "input"
+        },
+        "14": {
+          "signal": "VINR",
+          "net": "ADC_IN",
+          "electricalType": "input"
+        }
+      }
+    },
+    "U4": {
+      "id": "U4",
+      "type": "ic",
+      "mpn": "PCM5102APWR",
+      "value": "PCM5102APWR",
+      "package": "TSSOP-20",
+      "pads": {
+        "1": {
+          "signal": "CPVDD",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "CAPP",
+          "net": "DAC_CAPP",
+          "electricalType": "passive"
+        },
+        "3": {
+          "signal": "CPGND",
+          "net": "GND",
+          "electricalType": "passive"
+        },
+        "4": {
+          "signal": "CAPM",
+          "net": "DAC_CAPM",
+          "electricalType": "passive"
+        },
+        "5": {
+          "signal": "VNEG",
+          "net": "DAC_VNEG",
+          "electricalType": "passive"
+        },
+        "6": {
+          "signal": "OUTL",
+          "net": "DAC_OUTL",
+          "electricalType": "passive"
+        },
+        "7": {
+          "signal": "OUTR",
+          "net": null,
+          "electricalType": "passive"
+        },
+        "8": {
+          "signal": "AVDD",
+          "net": "V3V3",
+          "electricalType": "power"
+        },
+        "9": {
+          "signal": "AGND",
+          "net": "GND",
+          "electricalType": "ground"
+        },
+        "10": {
+          "signal": "DEMP",
+          "net": "GND",
+          "electricalType": "passive"
+        },
+        "11": {
+          "signal": "FLT",
+          "net": "GND",
+          "electricalType": "passive"
+        },
+        "12": {
+          "signal": "SCK",
+          "net": "GND",
+          "electricalType": "input"
+        },
+        "13": {
+          "signal": "BCK",
+          "net": "BCK",
+          "electricalType": "passive"
+        },
+        "14": {
+          "signal": "DIN",
+          "net": "DAC_DIN",
+          "electricalType": "passive"
+        },
+        "15": {
+          "signal": "LRCK",
+          "net": "LRCK",
+          "electricalType": "passive"
+        },
+        "16": {
+          "signal": "FMT",
+          "net": "GND",
+          "electricalType": "passive"
+        },
+        "17": {
+          "signal": "XSMT",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "18": {
+          "signal": "LDOO",
+          "net": "DAC_LDOO",
+          "electricalType": "passive"
+        },
+        "19": {
+          "signal": "DGND",
+          "net": "GND",
+          "electricalType": "ground"
+        },
+        "20": {
+          "signal": "DVDD",
+          "net": "V3V3",
+          "electricalType": "power"
+        }
+      }
+    },
+    "U5": {
+      "id": "U5",
+      "type": "regulator",
+      "mpn": "AP2112K-3.3TRG1",
+      "value": "AP2112K-3.3",
+      "package": "SOT-25-5",
+      "pads": {
+        "1": {
+          "signal": "VIN",
+          "net": "V5",
+          "electricalType": "input"
+        },
+        "2": {
+          "signal": "GND",
+          "net": "GND",
+          "electricalType": "ground"
+        },
+        "3": {
+          "signal": "EN",
+          "net": "V5",
+          "electricalType": "input"
+        },
+        "4": {
+          "signal": "NC",
+          "net": null,
+          "electricalType": "nc"
+        },
+        "5": {
+          "signal": "VOUT",
+          "net": "V3V3",
+          "electricalType": "output"
+        }
+      }
+    },
+    "U6": {
+      "id": "U6",
+      "type": "ic",
+      "mpn": "MCP6002-I/SN",
+      "value": "MCP6002",
+      "package": "SOIC-8",
+      "pads": {
+        "1": {
+          "signal": "VOUTA",
+          "net": "OPA_OUT",
+          "electricalType": "output"
+        },
+        "2": {
+          "signal": "VINA-",
+          "net": "OPA_OUT",
+          "electricalType": "passive"
+        },
+        "3": {
+          "signal": "VINA+",
+          "net": "IN_AC",
+          "electricalType": "passive"
+        },
+        "4": {
+          "signal": "VSS",
+          "net": "GND",
+          "electricalType": "ground"
+        },
+        "5": {
+          "signal": "VINB+",
+          "net": "BIAS",
+          "electricalType": "passive"
+        },
+        "6": {
+          "signal": "VINB-",
+          "net": "OPB_OUT",
+          "electricalType": "passive"
+        },
+        "7": {
+          "signal": "VOUTB",
+          "net": "OPB_OUT",
+          "electricalType": "output"
+        },
+        "8": {
+          "signal": "VDD",
+          "net": "V5",
+          "electricalType": "power"
+        }
+      }
+    },
+    "Y1": {
+      "id": "Y1",
+      "type": "crystal",
+      "mpn": "X322512MSB4SI",
+      "value": "12MHz",
+      "package": "SMD3225-4P",
+      "pads": {
+        "1": {
+          "signal": "OSC1",
+          "net": "XTAL_IN",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "GND",
+          "net": "GND",
+          "electricalType": "ground"
+        },
+        "3": {
+          "signal": "OSC2",
+          "net": "XTAL_OUT_R",
+          "electricalType": "passive"
+        },
+        "4": {
+          "signal": "GND",
+          "net": "GND",
+          "electricalType": "ground"
+        }
+      }
+    },
+    "J1": {
+      "id": "J1",
+      "type": "connector",
+      "mpn": "TYPE-C 16PIN 2MD(073)",
+      "value": "USB-C",
+      "package": "SMD",
+      "pads": {
+        "1": {
+          "signal": "GND",
+          "net": "GND",
+          "electricalType": "ground"
+        },
+        "2": {
+          "signal": "VBUS",
+          "net": "V5",
+          "electricalType": "passive"
+        },
+        "3": {
+          "signal": "SBU2",
+          "net": null,
+          "electricalType": "passive"
+        },
+        "4": {
+          "signal": "CC1",
+          "net": "CC1",
+          "electricalType": "passive"
+        },
+        "5": {
+          "signal": "DN2",
+          "net": "USB_DN_C",
+          "electricalType": "passive"
+        },
+        "6": {
+          "signal": "DP1",
+          "net": "USB_DP_C",
+          "electricalType": "passive"
+        },
+        "7": {
+          "signal": "DN1",
+          "net": "USB_DN_C",
+          "electricalType": "passive"
+        },
+        "8": {
+          "signal": "DP2",
+          "net": "USB_DP_C",
+          "electricalType": "passive"
+        },
+        "9": {
+          "signal": "SBU1",
+          "net": null,
+          "electricalType": "passive"
+        },
+        "10": {
+          "signal": "CC2",
+          "net": "CC2",
+          "electricalType": "passive"
+        },
+        "11": {
+          "signal": "VBUS",
+          "net": "V5",
+          "electricalType": "passive"
+        },
+        "12": {
+          "signal": "GND",
+          "net": "GND",
+          "electricalType": "ground"
+        },
+        "13": {
+          "signal": "SHELL",
+          "net": "GND",
+          "electricalType": "passive"
+        },
+        "14": {
+          "signal": "SHELL",
+          "net": "GND",
+          "electricalType": "passive"
+        },
+        "": {
+          "signal": "",
+          "net": null,
+          "electricalType": "passive"
+        }
+      }
+    },
+    "J2": {
+      "id": "J2",
+      "type": "connector",
+      "mpn": "PJ-603Environmental",
+      "value": "P10 IN",
+      "package": "Plugin",
+      "pads": {
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        },
+        "3": {
+          "signal": "3",
+          "net": null,
+          "electricalType": "passive"
+        },
+        "4": {
+          "signal": "4",
+          "net": "IN_TIP",
+          "electricalType": "passive"
+        },
+        "5": {
+          "signal": "5",
+          "net": "IN_TIP",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "J3": {
+      "id": "J3",
+      "type": "connector",
+      "mpn": "PJ-603Environmental",
+      "value": "P10 OUT",
+      "package": "Plugin",
+      "pads": {
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        },
+        "3": {
+          "signal": "3",
+          "net": null,
+          "electricalType": "passive"
+        },
+        "4": {
+          "signal": "4",
+          "net": "OUT_TIP",
+          "electricalType": "passive"
+        },
+        "5": {
+          "signal": "5",
+          "net": "OUT_TIP",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "J4": {
+      "id": "J4",
+      "type": "connector",
+      "mpn": "2.54-1*3PPin",
+      "value": "SWD",
+      "package": "Plugin,P=2.54mm",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "SWCLK",
+          "electricalType": "input"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "input"
+        },
+        "3": {
+          "signal": "3",
+          "net": "SWDIO",
+          "electricalType": "input"
+        }
+      }
+    },
+    "J5": {
+      "id": "J5",
+      "type": "connector",
+      "mpn": "PZ254V-11-05P",
+      "value": "KNOBS",
+      "package": "Plugin,P=2.54mm",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "KNOB1",
+          "electricalType": "passive"
+        },
+        "3": {
+          "signal": "3",
+          "net": "KNOB2",
+          "electricalType": "passive"
+        },
+        "4": {
+          "signal": "4",
+          "net": "KNOB3",
+          "electricalType": "passive"
+        },
+        "5": {
+          "signal": "5",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "SW1": {
+      "id": "SW1",
+      "type": "switch",
+      "mpn": "TS-1088-AR02016",
+      "value": "BOOTSEL",
+      "package": "SMD,4x3mm",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "BOOT_SW",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "SW2": {
+      "id": "SW2",
+      "type": "switch",
+      "mpn": "TS-1088-AR02016",
+      "value": "RESET",
+      "package": "SMD,4x3mm",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "RUN",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "R1": {
+      "id": "R1",
+      "type": "resistor",
+      "mpn": "0603WAF1001T5E",
+      "value": "1k",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "XTAL_OUT",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "XTAL_OUT_R",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "R2": {
+      "id": "R2",
+      "type": "resistor",
+      "mpn": "0603WAF270JT5E",
+      "value": "27",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "USB_DP_C",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "USB_DP",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "R3": {
+      "id": "R3",
+      "type": "resistor",
+      "mpn": "0603WAF270JT5E",
+      "value": "27",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "USB_DN_C",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "USB_DN",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "R4": {
+      "id": "R4",
+      "type": "resistor",
+      "mpn": "0603WAF1001T5E",
+      "value": "1k",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "QSPI_SS",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "BOOT_SW",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "R5": {
+      "id": "R5",
+      "type": "resistor",
+      "mpn": "0603WAF5101T5E",
+      "value": "5.1k",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "CC1",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "R6": {
+      "id": "R6",
+      "type": "resistor",
+      "mpn": "0603WAF5101T5E",
+      "value": "5.1k",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "CC2",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "R7": {
+      "id": "R7",
+      "type": "resistor",
+      "mpn": "0603WAF1002T5E",
+      "value": "10k",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "DAC_OUTL",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "DAC_DIV",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "R8": {
+      "id": "R8",
+      "type": "resistor",
+      "mpn": "0603WAF1001T5E",
+      "value": "1k",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "DAC_DIV",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "R9": {
+      "id": "R9",
+      "type": "resistor",
+      "mpn": "0603WAF1003T5E",
+      "value": "100k",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V5",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "BIAS",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "R10": {
+      "id": "R10",
+      "type": "resistor",
+      "mpn": "0603WAF1003T5E",
+      "value": "100k",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "BIAS",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "R11": {
+      "id": "R11",
+      "type": "resistor",
+      "mpn": "0603WAF1004T5E",
+      "value": "1M",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "IN_AC",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "BIAS",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "R12": {
+      "id": "R12",
+      "type": "resistor",
+      "mpn": "0603WAF1001T5E",
+      "value": "1k",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "OPA_OUT",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "ADC_IN_R",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C1": {
+      "id": "C1",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C2": {
+      "id": "C2",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C3": {
+      "id": "C3",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C4": {
+      "id": "C4",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C5": {
+      "id": "C5",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C6": {
+      "id": "C6",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C7": {
+      "id": "C7",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C8": {
+      "id": "C8",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C9": {
+      "id": "C9",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V1V1",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C10": {
+      "id": "C10",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V1V1",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C11": {
+      "id": "C11",
+      "type": "capacitor",
+      "mpn": "CL10A105KB8NNNC",
+      "value": "1uF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V1V1",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C12": {
+      "id": "C12",
+      "type": "capacitor",
+      "mpn": "CL10A105KB8NNNC",
+      "value": "1uF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C13": {
+      "id": "C13",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C14": {
+      "id": "C14",
+      "type": "capacitor",
+      "mpn": "CL10C220JB8NNNC",
+      "value": "22pF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "XTAL_IN",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C15": {
+      "id": "C15",
+      "type": "capacitor",
+      "mpn": "CL10C220JB8NNNC",
+      "value": "22pF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "XTAL_OUT_R",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C16": {
+      "id": "C16",
+      "type": "capacitor",
+      "mpn": "GRM21BR61H106KE43L",
+      "value": "10uF",
+      "package": "0805",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V5",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C17": {
+      "id": "C17",
+      "type": "capacitor",
+      "mpn": "GRM21BR61H106KE43L",
+      "value": "10uF",
+      "package": "0805",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C18": {
+      "id": "C18",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V5",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C19": {
+      "id": "C19",
+      "type": "capacitor",
+      "mpn": "GRM21BR61H106KE43L",
+      "value": "10uF",
+      "package": "0805",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V5",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C20": {
+      "id": "C20",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C21": {
+      "id": "C21",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "ADC_VREF",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C22": {
+      "id": "C22",
+      "type": "capacitor",
+      "mpn": "GRM21BR61H106KE43L",
+      "value": "10uF",
+      "package": "0805",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "ADC_VREF",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C23": {
+      "id": "C23",
+      "type": "capacitor",
+      "mpn": "CL10A105KB8NNNC",
+      "value": "1uF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "ADC_IN_R",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "ADC_IN",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C24": {
+      "id": "C24",
+      "type": "capacitor",
+      "mpn": "CL10A105KB8NNNC",
+      "value": "1uF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C25": {
+      "id": "C25",
+      "type": "capacitor",
+      "mpn": "CL10A105KB8NNNC",
+      "value": "1uF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C26": {
+      "id": "C26",
+      "type": "capacitor",
+      "mpn": "CL10A105KB8NNNC",
+      "value": "1uF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V3V3",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C27": {
+      "id": "C27",
+      "type": "capacitor",
+      "mpn": "CL10A225KO8NNNC",
+      "value": "2.2uF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "DAC_CAPP",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "DAC_CAPM",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C28": {
+      "id": "C28",
+      "type": "capacitor",
+      "mpn": "CL10A225KO8NNNC",
+      "value": "2.2uF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "DAC_VNEG",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C29": {
+      "id": "C29",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "DAC_LDOO",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C30": {
+      "id": "C30",
+      "type": "capacitor",
+      "mpn": "CL10A105KB8NNNC",
+      "value": "1uF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "DAC_DIV",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "OUT_TIP",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C31": {
+      "id": "C31",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "V5",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C32": {
+      "id": "C32",
+      "type": "capacitor",
+      "mpn": "GRM21BR61H106KE43L",
+      "value": "10uF",
+      "package": "0805",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "BIAS",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "GND",
+          "electricalType": "passive"
+        }
+      }
+    },
+    "C33": {
+      "id": "C33",
+      "type": "capacitor",
+      "mpn": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "package": "0603",
+      "pads": {
+        "1": {
+          "signal": "1",
+          "net": "IN_TIP",
+          "electricalType": "passive"
+        },
+        "2": {
+          "signal": "2",
+          "net": "IN_AC",
+          "electricalType": "passive"
+        }
+      }
+    }
+  },
+  "unconnected": [
+    {
+      "designator": "U1",
+      "pad": "41",
+      "signal": "GPIO29_ADC3",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "37",
+      "signal": "GPIO25",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "36",
+      "signal": "GPIO24",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "35",
+      "signal": "GPIO23",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "34",
+      "signal": "GPIO22",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "32",
+      "signal": "GPIO21",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "31",
+      "signal": "GPIO20",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "30",
+      "signal": "GPIO19",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "29",
+      "signal": "GPIO18",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "28",
+      "signal": "GPIO17",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "27",
+      "signal": "GPIO16",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "18",
+      "signal": "GPIO15",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "17",
+      "signal": "GPIO14",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "16",
+      "signal": "GPIO13",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "9",
+      "signal": "GPIO7",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "8",
+      "signal": "GPIO6",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "7",
+      "signal": "GPIO5",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "6",
+      "signal": "GPIO4",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "5",
+      "signal": "GPIO3",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "4",
+      "signal": "GPIO2",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "3",
+      "signal": "GPIO1",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U1",
+      "pad": "2",
+      "signal": "GPIO0",
+      "electricalType": "io"
+    },
+    {
+      "designator": "U4",
+      "pad": "7",
+      "signal": "OUTR",
+      "electricalType": "passive"
+    },
+    {
+      "designator": "U5",
+      "pad": "4",
+      "signal": "NC",
+      "electricalType": "nc"
+    },
+    {
+      "designator": "J1",
+      "pad": "3",
+      "signal": "SBU2",
+      "electricalType": "passive"
+    },
+    {
+      "designator": "J1",
+      "pad": "9",
+      "signal": "SBU1",
+      "electricalType": "passive"
+    },
+    {
+      "designator": "J1",
+      "pad": "",
+      "signal": "",
+      "electricalType": "passive"
+    },
+    {
+      "designator": "J1",
+      "pad": "",
+      "signal": "",
+      "electricalType": "passive"
+    },
+    {
+      "designator": "J2",
+      "pad": "3",
+      "signal": "3",
+      "electricalType": "passive"
+    },
+    {
+      "designator": "J3",
+      "pad": "3",
+      "signal": "3",
+      "electricalType": "passive"
+    }
+  ],
+  "stats": {
+    "totalNets": 46,
+    "totalComponents": 59,
+    "totalPads": 244,
+    "connectedPads": 214,
+    "unconnectedPads": 30
+  }
+}

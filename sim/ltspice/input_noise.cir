@@ -1,0 +1,21 @@
+* Pedal Joker r10 - input chain: J2 jack -> PCM1808 ADC input
+* Values taken from hardware/netlist.json
+V5   v5    0      5
+Vg   in    0      AC 1
+Rg   in    tip    10k          ; guitar pickup source impedance (approx.)
+C33  tip   in_ac  100n
+R11  in_ac bias   1Meg
+R9   v5    bias   100k
+R10  bias  0      100k
+C32  bias  0      10u
+* MCP6002 unity-gain buffer macromodel: AOL=1e5, GBW=1MHz, RRO
+E1   n1    0      in_ac out  1e5
+R1   n1    n2     10k
+C1   n2    0      1.5915n
+E2   out   0      n2    0    1
+R12  out   adc_r  1k
+C23  adc_r adc_in 1u
+Radc adc_in vref  60k          ; PCM1808 input impedance (datasheet)
+Vref vref  0      2.5          ; PCM1808 internal VCC/2 center
+.noise V(adc_in) Vg dec 100 20 20k
+.end

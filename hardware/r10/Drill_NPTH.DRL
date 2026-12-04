@@ -1,0 +1,13 @@
+M48
+;DRILL file {EasyGerber (easygerber.com)} date 2026-11-23T09:27:43.668Z
+;TYPE=NPTH
+;FORMAT={-:-/ absolute / metric / decimal}
+FMAT,2
+METRIC,TZ
+T1C0.700
+%
+T1
+X68.890Y55.195
+X63.110Y55.195
+T0
+M30
