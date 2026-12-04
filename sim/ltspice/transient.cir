@@ -1,6 +1,6 @@
 * Pedal Joker r10 - transient: guitar pluck through input chain
 V5   v5    0      5
-Vg   in    0      PWL file=pluck.pwl
+Vg   in    0      PWL file=../out/pluck.pwl
 Rg   in    tip    10k
 C33  tip   in_ac  100n
 R11  in_ac bias   1Meg

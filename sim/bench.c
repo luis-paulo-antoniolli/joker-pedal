@@ -96,6 +96,17 @@ int main(int argc, char **argv)
     dump_f32(dir, "in_sine", sine, SINE_LEN);
     dump_f32(dir, "in_pluck", pluck, PLUCK_LEN);
 
+    /* PWL stimulus for the LTspice transient run (decimated to 24 kHz) */
+    {
+        char path[512];
+        snprintf(path, sizeof(path), "%s/pluck.pwl", dir);
+        FILE *f = fopen(path, "w");
+        if (!f) { fprintf(stderr, "cannot open %s\n", path); exit(1); }
+        for (int i = 0; i < PLUCK_LEN; i += 2)
+            fprintf(f, "%.6f %.6f\n", (double)i / DSP_FS, pluck[i]);
+        fclose(f);
+    }
+
     metric_t metrics[4];
     int nm = 0;
 

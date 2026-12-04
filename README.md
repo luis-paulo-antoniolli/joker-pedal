@@ -124,17 +124,18 @@ Pré-requisitos: [LTspice](https://www.analog.com/ltspice), clang/gcc, Python 3.
 (`pip install numpy scipy matplotlib spicelib`).
 
 ```powershell
-# 1. Simulação do circuito no LTspice (batch)
+# 1. Testbench DSP: compila o código de produção, mede e gera o estímulo pluck.pwl
+clang -O2 -Ifirmware/dsp -o sim/out/bench sim/bench.c firmware/dsp/effects.c -lm
+sim/out/bench sim/out
+
+# 2. Simulação do circuito no LTspice (batch)
 cd sim/ltspice
 LTspice.exe -Run -b input_chain.cir      # AC da entrada
 LTspice.exe -Run -b output_100k.cir      # AC da saída (10k / 100k / 1Meg)
-LTspice.exe -Run -b transient.cir        # palhetada Karplus-Strong
+LTspice.exe -Run -b transient.cir        # palhetada (usa ../out/pluck.pwl)
 LTspice.exe -Run -b settling.cir         # estabilização do BIAS
 LTspice.exe -Run -b input_noise.cir      # análise de ruído 20 Hz–20 kHz
-
-# 2. Testbench DSP (compila o código de produção e mede)
-clang -O2 -Ifirmware/dsp -o sim/out/bench sim/bench.c firmware/dsp/effects.c -lm
-sim/out/bench sim/out
+cd ../..
 
 # 3. Gera figuras e relatórios
 py sim/ltspice_analysis.py

@@ -2,6 +2,8 @@
 sim/out/
 sim/ltspice/*.raw
 sim/ltspice/*.log
+sim/ltspice/pluck.pwl
+hardware/r10/design.json
 
 # workspace duplicates of hardware/
 hardware_r10/
