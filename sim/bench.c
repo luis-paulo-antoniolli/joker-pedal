@@ -107,7 +107,7 @@ int main(int argc, char **argv)
         fclose(f);
     }
 
-    metric_t metrics[4];
+    metric_t metrics[5];
     int nm = 0;
 
     /* ---------------------------------------------------------- overdrive */
@@ -259,6 +259,49 @@ int main(int argc, char **argv)
         for (int i = 0; i < BENCH_LEN; i++) o_q[i] = chorus_q15_run(sq15, sq[i]);
         double t3 = now_ns();
         metrics[nm++] = (metric_t){"chorus", lat, (t1 - t0) / BENCH_LEN,
+                                   (t3 - t2) / BENCH_LEN, sizeof(*sf), sizeof(*sq15)};
+        free(yf); free(yq); free(sf); free(sq15);
+    }
+
+    /* -------------------------------------------------------------- reverb */
+    {
+        reverb_f32_t *sf = calloc(1, sizeof(*sf));
+        reverb_q15_t *sq15 = calloc(1, sizeof(*sq15));
+        reverb_f32_init(sf, 0.7f, 0.5f, 0.35f);
+        reverb_q15_init(sq15, 0.7f, 0.5f, 0.35f);
+        float *yf = malloc(SINE_LEN * sizeof(float));
+        float *yq = malloc(SINE_LEN * sizeof(float));
+        for (int i = 0; i < SINE_LEN; i++) {
+            yf[i] = reverb_f32_run(sf, sine[i]);
+            yq[i] = reverb_q15_run(sq15, (int16_t)lrintf(sine[i] * 32767.0f)) / 32768.0f;
+        }
+        dump_f32(dir, "reverb_sine_f32", yf, SINE_LEN);
+        dump_f32(dir, "reverb_sine_q15", yq, SINE_LEN);
+        reverb_f32_init(sf, 0.7f, 0.5f, 0.35f);
+        float *yp = malloc(PLUCK_LEN * sizeof(float));
+        for (int i = 0; i < PLUCK_LEN; i++) yp[i] = reverb_f32_run(sf, pluck[i]);
+        dump_f32(dir, "reverb_pluck_f32", yp, PLUCK_LEN);
+        free(yp);
+        /* impulse response, fully wet: 3 s for RT60 / decay analysis */
+        reverb_f32_init(sf, 0.7f, 0.5f, 1.0f);
+        int ir_len = 144000;
+        float *ir = malloc(ir_len * sizeof(float));
+        int lat = 0;
+        for (int i = 0; i < ir_len; i++) {
+            ir[i] = reverb_f32_run(sf, i == 0 ? 1.0f : 0.0f);
+            if (!lat && fabsf(ir[i]) > 1e-4f) lat = i;
+        }
+        dump_f32(dir, "reverb_ir_f32", ir, ir_len);
+        free(ir);
+        reverb_f32_init(sf, 0.7f, 0.5f, 0.35f);
+        double t0 = now_ns();
+        for (int i = 0; i < BENCH_LEN; i++) o_f[i] = reverb_f32_run(sf, sig[i]);
+        double t1 = now_ns();
+        reverb_q15_init(sq15, 0.7f, 0.5f, 0.35f);
+        double t2 = now_ns();
+        for (int i = 0; i < BENCH_LEN; i++) o_q[i] = reverb_q15_run(sq15, sq[i]);
+        double t3 = now_ns();
+        metrics[nm++] = (metric_t){"reverb", lat, (t1 - t0) / BENCH_LEN,
                                    (t3 - t2) / BENCH_LEN, sizeof(*sf), sizeof(*sq15)};
         free(yf); free(yq); free(sf); free(sq15);
     }

@@ -9,7 +9,7 @@
 
 **Um pedal de guitarra digital, aberto e reprogramável.** O hardware é fixo e barato;
 o efeito é software. Grave o firmware pelo USB-C e transforme o pedal em overdrive,
-delay, chorus, tremolo — ou em qualquer coisa que você conseguir escrever em C.
+delay, chorus, tremolo, reverb — ou em qualquer coisa que você conseguir escrever em C.
 
 ---
 
@@ -88,12 +88,13 @@ em um **testbench C compilado** a partir do código de produção. Resultados co
 | Delay 250 ms | eco com feedback 0,4 | 0 amostras | −80,0 dB |
 | Tremolo 5 Hz | LFO senoidal, depth 0,8 | 0 amostras | −80,3 dB |
 | Chorus 0,8 Hz | delay fracionário ±3 ms | 0 amostras | −60,8 dB |
+| Reverb (room 0,7) | Freeverb: 8 combs + 4 allpass, RT60 1,78 s | 0 amostras | −47,1 dB |
 
 | Recurso no RP2040 | Estimativa |
 |---|---|
-| CPU com os 4 efeitos empilhados (Q15 + I2S) | **~10% de um núcleo @ 133 MHz** |
-| RAM dos 4 efeitos (Q15) | **~42 KiB de 264 KiB** |
-| Throughput no host (Q15) | 1,6 – 3,6 ns/amostra |
+| CPU com os 5 efeitos empilhados (Q15 + I2S) | **~13% de um núcleo @ 133 MHz** |
+| RAM dos 5 efeitos (Q15) | **~69 KiB de 264 KiB** |
+| Throughput no host (Q15) | 1,5 – 13,8 ns/amostra |
 
 ![DSP waveforms](docs/reports/figures/dsp_pluck_effects.png)
 
@@ -108,8 +109,10 @@ em um **testbench C compilado** a partir do código de produção. Resultados co
 ├── hardware/
 │   ├── netlist.json           # netlist completa (componentes + nets)
 │   └── r10/                   # Gerbers, BOM, PickAndPlace, drills (JLCPCB-ready)
-├── firmware/dsp/
-│   ├── effects.h / effects.c  # núcleo DSP: float32 + Q15, sem malloc, portável
+├── firmware/
+│   ├── dsp/effects.h / .c     # núcleo DSP: float32 + Q15, sem malloc, portável
+│   ├── src/                   # firmware RP2040: I2S PIO+DMA, knobs, UI, main
+│   └── CMakeLists.txt         # build pico-sdk → joker_pedal.uf2
 ├── sim/
 │   ├── ltspice/*.cir          # netlists SPICE do front-end (valores do netlist.json)
 │   ├── bench.c                # testbench host: sinais de teste, THD, latência, benchmark
@@ -142,14 +145,68 @@ py sim/ltspice_analysis.py
 py sim/dsp_analysis.py
 ```
 
-## Roadmap do firmware
+## Firmware
 
-- [x] Núcleo DSP Q15 validado (overdrive, delay, tremolo, chorus)
-- [ ] Driver I2S via PIO + DMA (GPIO 8–12)
-- [ ] Leitura dos knobs com filtro (ADC0–2)
-- [ ] Mute/ramp de saída nos primeiros ~2,5 s (thump do BIAS)
-- [ ] Bootloader USB (arrastar `.uf2`) + seleção de efeito pelos knobs
-- [ ] Reverb / simulação de gabinete (há ~90% de CPU e ~220 KiB de RAM sobrando)
+Firmware completo para o RP2040 em `firmware/`, construído com o **pico-sdk 2.1.1**
+(testado com ARM GCC 12.2 + CMake 3.31 + Ninja):
+
+- **I2S full-duplex via PIO + DMA** — o PIO0 gera MCLK (12,2888 MHz), BCK
+  (3,0722 MHz) e LRCK (48,003 kHz) com razão MCLK/BCK **exatamente 4:1**
+  (exigência do PCM1808 em modo slave; erro de fs vs 48 kHz: +64 ppm).
+  4 canais DMA em ping-pong entregam blocos de 64 frames (1,33 ms);
+  a CPU processa um bloco enquanto o DMA transmite o outro.
+- **Caminho Q15** — overdrive, delay, tremolo, chorus e reverb Freeverb
+  (o RP2040 não tem FPU); ~13% de CPU @ 125 MHz, sobra para USB/UI.
+- **Knobs** (GPIO26–28) — ADC 12 bits com suavização EMA e histerese;
+  parâmetros atualizados **sem zerar os buffers** (sem cliques ao girar).
+- **Troca de efeito com crossfade de 10 ms** — dois bancos de estado A/B.
+- **Proteção de boot** — mute de 2,5 s + ramp de ~230 ms (o BIAS leva 2,33 s
+  para estabilizar, medido no LTspice) e DC blocker na entrada.
+- **Preset na flash** — efeito favorito salvo no último setor da W25Q16.
+
+### Controles
+
+A placa r10 não tem botão nem LED, então:
+
+- **Botão opcional** GPIO15 → GND (pull-up interno): toque = próximo efeito,
+  segurar 1 s = salvar preset de boot.
+- **USB CDC serial** (qualquer terminal): `help`, `fx <0-4|overdrive|delay|tremolo|chorus|reverb>`,
+  `next`, `save`, `status`.
+
+### Mapa dos knobs
+
+| Efeito      | Knob 1            | Knob 2               | Knob 3 |
+|-------------|-------------------|----------------------|--------|
+| overdrive   | drive 1–20        | tone 800 Hz–8 kHz    | level  |
+| delay       | tempo 50–350 ms   | feedback 0–0,85      | mix    |
+| tremolo     | rate 0,5–12 Hz    | depth                | level  |
+| chorus      | rate 0,3–3 Hz     | depth 2–12 ms        | mix    |
+| reverb      | room (fb 0,70–0,98) | damp 0–0,4         | mix    |
+
+### Compilar e gravar
+
+Pré-requisitos: [pico-sdk 2.1.1](https://github.com/raspberrypi/pico-sdk)
+(com o submódulo `lib/tinyusb`), ARM GCC `arm-none-eabi`, CMake 3.13–3.31, Ninja.
+
+```powershell
+$env:PICO_SDK_PATH = "$env:USERPROFILE\pico-sdk"
+cmake -S firmware -B firmware/build -G Ninja -DPICO_BOARD=pico -DCMAKE_BUILD_TYPE=Release
+cmake --build firmware/build
+```
+
+Gravação **sem programador externo**: segure BOOTSEL ao conectar o USB-C →
+a placa monta como `RPI-RP2` → arraste o UF2 pré-compilado **`firmware/joker_pedal.uf2`**
+(ou `firmware/build/joker_pedal.uf2` se você compilou).
+
+## Roadmap
+
+- [x] Núcleo DSP Q15 validado (overdrive, delay, tremolo, chorus, reverb)
+- [x] Driver I2S via PIO + DMA (GPIO 8–12, MCLK/BCK/LRCK gerados pelo PIO)
+- [x] Leitura dos knobs com filtro (ADC0–2) e atualização sem cliques
+- [x] Mute/ramp de saída nos primeiros ~2,5 s (thump do BIAS)
+- [x] Bootloader USB (arrastar `.uf2`) + seleção de efeito (botão GPIO15 / USB) + preset na flash
+- [x] Reverb Freeverb (RT60 1,78 s @ room 0,7, medido por integração de Schroeder)
+- [ ] Simulação de gabinete / IR loader (há ~85% de CPU e ~110 KiB de RAM sobrando)
 
 ## Fabricação
 

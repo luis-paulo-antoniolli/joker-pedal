@@ -59,6 +59,19 @@ float trem_f32_run(trem_f32_t *s, float x);
 void chorus_f32_init(chorus_f32_t *s, float rate, float depth_ms, float base_ms, float mix);
 float chorus_f32_run(chorus_f32_t *s, float x);
 
+/* Freeverb-style reverb: 8 damped comb filters + 4 allpass, mono.
+ * Comb/allpass lengths are the classic Freeverb tunings scaled 44.1 -> 48 kHz. */
+#define RVB_COMB_TOTAL 12000
+#define RVB_AP_TOTAL   1701
+
+typedef struct {
+    float comb[RVB_COMB_TOTAL];
+    float ap[RVB_AP_TOTAL];
+    int   cidx[8], aidx[4];
+    float filt[8];
+    float fb, damp1, damp2, mix;
+} reverb_f32_t;
+
 /* -------------------------------------------------------------------- Q15 */
 typedef struct {
     int32_t drive_q12;   /* gain 1..20 in Q12 */
@@ -99,5 +112,20 @@ void trem_q15_init(trem_q15_t *s, float rate, float depth);
 int16_t trem_q15_run(trem_q15_t *s, int16_t x);
 void chorus_q15_init(chorus_q15_t *s, float rate, float depth_ms, float base_ms, float mix);
 int16_t chorus_q15_run(chorus_q15_t *s, int16_t x);
+
+typedef struct {
+    int16_t comb[RVB_COMB_TOTAL];
+    int16_t ap[RVB_AP_TOTAL];
+    int     cidx[8], aidx[4];
+    int32_t filt[8];          /* Q15 damping filter state */
+    int32_t fb_q15;           /* comb feedback 0.70 .. 0.98 */
+    int32_t damp1_q15, damp2_q15;
+    int32_t mix_q15;
+} reverb_q15_t;
+
+void reverb_f32_init(reverb_f32_t *s, float roomsize, float damp, float mix);
+float reverb_f32_run(reverb_f32_t *s, float x);
+void reverb_q15_init(reverb_q15_t *s, float roomsize, float damp, float mix);
+int16_t reverb_q15_run(reverb_q15_t *s, int16_t x);
 
 #endif /* PEDAL_EFFECTS_H */

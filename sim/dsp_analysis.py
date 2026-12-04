@@ -40,12 +40,30 @@ M = {m["name"]: m for m in METRICS["effects"]}
 
 in_sine = load("in_sine")
 in_pluck = load("in_pluck")
-EFFECTS = ["od", "delay", "trem", "chorus"]
+EFFECTS = ["od", "delay", "trem", "chorus", "reverb"]
 PRETTY = {"od": "Overdrive", "delay": "Delay 250 ms", "trem": "Tremolo 5 Hz",
-          "chorus": "Chorus 0.8 Hz"}
+          "chorus": "Chorus 0.8 Hz", "reverb": "Reverb (room 0.7)"}
+NAME = {"od": "overdrive", "delay": "delay", "trem": "tremolo",
+        "chorus": "chorus", "reverb": "reverb"}
 sine_out = {e: load(f"{e}_sine_f32") for e in EFFECTS}
 sine_q15 = {e: load(f"{e}_sine_q15") for e in EFFECTS}
 pluck_out = {e: load(f"{e}_pluck_f32") for e in EFFECTS}
+reverb_ir = load("reverb_ir_f32")
+
+# ------------------------------------------- reverb decay (Schroeder / RT60) --
+def schroeder_db(ir):
+    """Backward-integrated energy decay curve in dB (normalized to 0 dB)."""
+    e = ir.astype(np.float64) ** 2
+    edc = np.cumsum(e[::-1])[::-1]
+    return 10 * np.log10(edc / edc[0] + 1e-30)
+
+rvb_edc = schroeder_db(reverb_ir)
+# fit the decay slope between -5 and -35 dB, extrapolate to -60 dB (RT60)
+t_ir = np.arange(len(reverb_ir)) / FS
+m = (rvb_edc <= -5) & (rvb_edc >= -35)
+slope, intercept = np.polyfit(t_ir[m], rvb_edc[m], 1)
+rvb_rt60 = -60.0 / slope
+rvb_first = int(np.argmax(np.abs(reverb_ir) > 1e-4))
 
 # ------------------------------------------------------- THD measurement ---
 def thd(x, f0=1000.0, nharm=10):
@@ -139,16 +157,35 @@ fig, axes = plt.subplots(3, 2, figsize=(9, 7), sharex=True)
 tms = np.arange(len(in_pluck)) / FS * 1e3
 axes[0, 0].plot(tms, in_pluck, lw=0.5, color="k")
 axes[0, 0].set_title("Dry pluck (Karplus-Strong, low E)")
-for ax, e in zip([axes[0, 1], axes[1, 0], axes[1, 1], axes[2, 0]], EFFECTS):
+for ax, e in zip([axes[0, 1], axes[1, 0], axes[1, 1], axes[2, 0], axes[2, 1]], EFFECTS):
     ax.plot(tms, pluck_out[e], lw=0.5, color="tab:blue")
     ax.set_title(PRETTY[e])
-axes[2, 1].axis("off")
 for ax in axes.flat:
     ax.set_xlim(0, 2000)
 for ax in axes[:, 0]:
     ax.set_ylabel("Amplitude")
 axes[2, 0].set_xlabel("Time (ms)")
+axes[2, 1].set_xlabel("Time (ms)")
 fig.savefig(os.path.join(FIGDIR, "dsp_pluck_effects.png"))
+plt.close(fig)
+
+# Fig 5: reverb impulse response + Schroeder decay curve
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.6))
+ax1.plot(t_ir[:48000] * 1e3, reverb_ir[:48000], lw=0.4, color="tab:purple")
+ax1.set_xlabel("Time (ms)")
+ax1.set_ylabel("Amplitude")
+ax1.set_title("Reverb impulse response (room 0.7, damp 0.5, wet)")
+ax2.plot(t_ir, rvb_edc, lw=1.2, color="tab:purple", label="Schroeder EDC")
+fit_t = np.array([0.0, 3.0])
+ax2.plot(fit_t, slope * fit_t + intercept, "k--", lw=0.9,
+         label=f"fit −5…−35 dB → RT60 = {rvb_rt60:.2f} s")
+ax2.axhline(-60, color="r", ls=":", lw=0.8)
+ax2.set_xlabel("Time (s)")
+ax2.set_ylabel("Decay (dB)")
+ax2.set_ylim(-80, 2)
+ax2.set_title("Energy decay / RT60")
+ax2.legend(fontsize=7)
+fig.savefig(os.path.join(FIGDIR, "dsp_reverb_decay.png"))
 plt.close(fig)
 
 # Fig 4: Q15 vs float overlay (overdrive sine, zoom)
@@ -172,6 +209,7 @@ EST = {
     "delay":     {"q15_ops": "~6 mul + 2 mem accesses",  "q15_cyc": 35, "f32_cyc": 160},
     "tremolo":   {"q15_ops": "LUT + 2 mul",              "q15_cyc": 22, "f32_cyc": 2400},
     "chorus":    {"q15_ops": "LUT + interp ~5 mul",      "q15_cyc": 40, "f32_cyc": 2500},
+    "reverb":    {"q15_ops": "8 comb + 4 AP ~20 mul",    "q15_cyc": 85, "f32_cyc": 700},
 }
 I2S_OVERHEAD = 150  # PIO + DMA + sample packing estimate, cycles/sample
 clocks = [133e6, 200e6, 250e6]
@@ -196,6 +234,7 @@ A("| Overdrive | pre-gain → asymmetric cubic soft-clip → 1-pole tone LP → 
 A("| Delay | circular buffer, feedback, dry/wet | 250 ms, fb 0.4, mix 0.35 |")
 A("| Tremolo | sine LFO × amplitude (LUT in Q15) | 5 Hz, depth 0.8 |")
 A("| Chorus | LFO-modulated fractional delay + linear interpolation | 0.8 Hz, ±3 ms around 15 ms, mix 0.5 |")
+A("| Reverb | Freeverb-style: 8 damped combs + 4 allpass (mono) | room 0.7, damp 0.5, mix 0.35 |")
 A("")
 A("Every effect exists in **float32** (golden reference) and **Q15 fixed-point")
 A("(production path — RP2040 has no FPU)**.")
@@ -214,7 +253,17 @@ A("")
 A("![OD spectrum](figures/dsp_od_spectrum.png)")
 A("![THD sweep](figures/dsp_od_thd_sweep.png)")
 A("")
-A("## 3. Q15 fixed-point accuracy (vs float32 reference)")
+A("## 3. Reverb decay (Freeverb-style)")
+A("")
+A(f"- **RT60 = {rvb_rt60:.2f} s** (room 0.7, damp 0.5) — Schroeder backward integration,")
+A("  slope fit −5…−35 dB extrapolated to −60 dB")
+A(f"- First wet reflection: **{rvb_first} samples ({rvb_first/FS*1e3:.1f} ms)** — shortest comb (1215)")
+A("- Comb tunings: classic Freeverb lengths scaled 44.1 → 48 kHz")
+A("  (1215…1760), allpass 605/480/371/245; input gain 0.015 as in Freeverb")
+A("")
+A("![Reverb decay](figures/dsp_reverb_decay.png)")
+A("")
+A("## 4. Q15 fixed-point accuracy (vs float32 reference)")
 A("")
 A("| Effect | RMS error (dB rel. signal) | Max error (LSB) |")
 A("|---|---|---|")
@@ -229,14 +278,13 @@ A("~−98 dB of noise; see analog report). The fixed-point path is fit for produ
 A("")
 A("![Q15 vs float](figures/dsp_q15_vs_f32.png)")
 A("")
-A("## 4. Latency")
+A("## 5. Latency")
 A("")
 A("| Effect | Algorithmic latency | ms |")
 A("|---|---|---|")
 for e in EFFECTS:
-    name = {"od": "overdrive", "delay": "delay", "trem": "tremolo", "chorus": "chorus"}[e]
-    lat = M[name]["latency_samples"]
-    note = " (wet path, echo time)" if e == "delay" else (" (wet path, min delay)" if e == "chorus" else " (sample-by-sample)")
+    lat = M[NAME[e]]["latency_samples"]
+    note = " (wet path, echo time)" if e == "delay" else (" (wet path, min delay)" if e in ("chorus", "reverb") else " (sample-by-sample)")
     A(f"| {PRETTY[e]} | {lat} samples{note} | {lat/FS*1e3:.2f} ms |")
 A("")
 A("Dry path is always 0-sample latency. Add codec conversion delay (ΔΣ decimation/")
@@ -244,15 +292,14 @@ A("interpolation filters, typically ≈ 0.5–1 ms for this ADC+DAC class — da
 A("and any DMA block buffering. Total playable latency ≈ **1–2 ms** dry, well below")
 A("the ~10 ms perceptibility threshold for guitar.")
 A("")
-A("## 5. Throughput & RP2040 CPU budget")
+A("## 6. Throughput & RP2040 CPU budget")
 A("")
 A("Host benchmark (x86, clang -O2, 960 000 samples — *not* cycle-accurate for RP2040):")
 A("")
 A("| Effect | float32 (ns/sample) | Q15 (ns/sample) |")
 A("|---|---|---|")
 for e in EFFECTS:
-    name = {"od": "overdrive", "delay": "delay", "trem": "tremolo", "chorus": "chorus"}[e]
-    A(f"| {PRETTY[e]} | {M[name]['ns_per_sample_f32']:.1f} | {M[name]['ns_per_sample_q15']:.1f} |")
+    A(f"| {PRETTY[e]} | {M[NAME[e]]['ns_per_sample_f32']:.1f} | {M[NAME[e]]['ns_per_sample_q15']:.1f} |")
 A("")
 A("**RP2040 estimates** (Cortex-M0+, operation-count based; Q15 mul = 1 cycle,")
 A("float = soft-float library). Budget = clock / 48 kHz:")
@@ -268,33 +315,33 @@ for name, e in EST.items():
     A(f"| {name} | {e['q15_ops']} | ~{e['q15_cyc']} | ~{e['f32_cyc']} |")
 A(f"| I2S PIO+DMA overhead | — | ~{I2S_OVERHEAD} | ~{I2S_OVERHEAD} |")
 A("")
-A(f"Even with **all four effects stacked**, the Q15 chain uses ~{chain_q15/budget[133e6]*100:.0f}% of a 133 MHz core.")
+A(f"Even with **all five effects stacked**, the Q15 chain uses ~{chain_q15/budget[133e6]*100:.0f}% of a 133 MHz core.")
 A("Float tremolo/chorus call `sinf` (soft-float, ~2000+ cycles) — avoid on RP2040;")
-A("the LUT-based Q15 versions exist precisely for that. Headroom remains for a")
-A("reverb or amp cab simulation later.")
+A("the LUT-based Q15 versions exist precisely for that. Headroom remains for an")
+A("amp cab simulation later.")
 A("")
-A("## 6. Memory footprint")
+A("## 7. Memory footprint")
 A("")
 A("| Effect | float32 state | Q15 state |")
 A("|---|---|---|")
 for e in EFFECTS:
-    name = {"od": "overdrive", "delay": "delay", "trem": "tremolo", "chorus": "chorus"}[e]
-    A(f"| {PRETTY[e]} | {M[name]['state_bytes_f32']/1024:.1f} KiB | {M[name]['state_bytes_q15']/1024:.1f} KiB |")
-total_q15 = sum(M[{"od": "overdrive", "delay": "delay", "trem": "tremolo", "chorus": "chorus"}[e]]["state_bytes_q15"] for e in EFFECTS)
+    A(f"| {PRETTY[e]} | {M[NAME[e]]['state_bytes_f32']/1024:.1f} KiB | {M[NAME[e]]['state_bytes_q15']/1024:.1f} KiB |")
+total_q15 = sum(M[NAME[e]]["state_bytes_q15"] for e in EFFECTS)
 A(f"| **All effects** | — | **{total_q15/1024:.1f} KiB** |")
 A("")
 A(f"RP2040 has 264 KiB SRAM → the full Q15 chain fits in **{total_q15/264/1024*100:.0f}%** of RAM,")
-A("leaving room for USB stack, knob filtering and a future reverb tank.")
+A("leaving room for the USB stack, knob filtering and DMA buffers.")
 A("")
-A("## 7. Waveforms")
+A("## 8. Waveforms")
 A("")
 A("![Pluck through effects](figures/dsp_pluck_effects.png)")
 A("")
-A("## 8. Verdict")
+A("## 9. Verdict")
 A("")
 A("| Check | Result |")
 A("|---|---|")
 A("| Overdrive produces musical harmonic series | ✅ odd+even harmonics from asymmetric clip |")
+A(f"| Reverb decay is room-like | ✅ RT60 {rvb_rt60:.2f} s @ room 0.7, dense reflection tail |")
 A(f"| Q15 tracks float reference | ✅ worst {worst_q15:.1f} dB RMS error |")
 A("| Dry latency | ✅ 0 samples (sample-by-sample) |")
 A(f"| CPU budget @ 133 MHz | ✅ ~{chain_q15/budget[133e6]*100:.0f}% with all effects stacked |")
@@ -308,6 +355,7 @@ with open(os.path.join(ROOT, "docs", "reports", "dsp_effects.md"), "w", encoding
 
 print("DSP analysis done.")
 print(f"  OD THD drive8 = {od_thd*100:.1f}%   model max err = {model_err:.2e}")
+print(f"  reverb RT60 = {rvb_rt60:.2f} s (room 0.7, damp 0.5), first reflection {rvb_first/FS*1e3:.1f} ms")
 for e in EFFECTS:
     print(f"  {e:7s} q15 err = {q15_err[e]['rms_db']:.1f} dB rms, {q15_err[e]['max_lsb']:.1f} LSB max")
 print(f"  full Q15 chain est. {chain_q15} cycles/sample -> {chain_q15/budget[133e6]*100:.1f}% @133MHz")

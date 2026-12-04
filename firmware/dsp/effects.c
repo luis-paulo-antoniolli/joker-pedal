@@ -213,6 +213,79 @@ int16_t delay_q15_run(delay_q15_t *s, int16_t x)
     return sat16(dry + ((s->mix_q15 * wet) >> 15));
 }
 
+/* ================================================================== reverb */
+/* Freeverb-style: 8 parallel damped combs -> 4 series allpass.
+ * Classic Freeverb tunings (44.1 kHz) scaled by 48/44.1. */
+static const int comb_len[8] = {1215, 1293, 1390, 1476, 1548, 1623, 1695, 1760};
+static const int comb_off[8] = {0, 1215, 2508, 3898, 5374, 6922, 8545, 10240};
+static const int ap_len[4]   = {605, 480, 371, 245};
+static const int ap_off[4]   = {0, 605, 1085, 1456};
+
+void reverb_f32_init(reverb_f32_t *s, float roomsize, float damp, float mix)
+{
+    memset(s, 0, sizeof(*s));
+    s->fb    = 0.7f + 0.28f * roomsize;   /* Freeverb scalable room */
+    s->damp1 = 0.4f * damp;
+    s->damp2 = 1.0f - s->damp1;
+    s->mix   = mix;
+}
+
+float reverb_f32_run(reverb_f32_t *s, float x)
+{
+    float in = x * 0.015f;                /* Freeverb fixed input gain */
+    float acc = 0.0f;
+    for (int c = 0; c < 8; c++) {
+        int i = comb_off[c] + s->cidx[c];
+        float out = s->comb[i];
+        s->filt[c] = out * s->damp2 + s->filt[c] * s->damp1;
+        s->comb[i] = satf(in + s->filt[c] * s->fb);
+        if (++s->cidx[c] >= comb_len[c]) s->cidx[c] = 0;
+        acc += out;
+    }
+    for (int a = 0; a < 4; a++) {
+        int i = ap_off[a] + s->aidx[a];
+        float bufout = s->ap[i];
+        s->ap[i] = satf(acc + bufout * 0.5f);
+        acc = bufout - acc;
+        if (++s->aidx[a] >= ap_len[a]) s->aidx[a] = 0;
+    }
+    return satf(x * (1.0f - s->mix) + acc * s->mix);
+}
+
+void reverb_q15_init(reverb_q15_t *s, float roomsize, float damp, float mix)
+{
+    memset(s, 0, sizeof(*s));
+    s->fb_q15    = (int32_t)((0.7f + 0.28f * roomsize) * 32768.0f);
+    s->damp1_q15 = (int32_t)(0.4f * damp * 32768.0f);
+    s->damp2_q15 = 32768 - s->damp1_q15;
+    s->mix_q15   = (int32_t)(mix * 32768.0f);
+}
+
+int16_t reverb_q15_run(reverb_q15_t *s, int16_t x)
+{
+    int32_t in = ((int32_t)x * 492) >> 15;   /* 0.015 */
+    int32_t acc = 0;
+    for (int c = 0; c < 8; c++) {
+        int i = comb_off[c] + s->cidx[c];
+        int32_t out = s->comb[i];
+        s->filt[c] = ((out * s->damp2_q15) >> 15)
+                   + ((s->filt[c] * s->damp1_q15) >> 15);
+        s->comb[i] = sat16(in + ((s->filt[c] * s->fb_q15) >> 15));
+        if (++s->cidx[c] >= comb_len[c]) s->cidx[c] = 0;
+        acc += out;
+    }
+    for (int a = 0; a < 4; a++) {
+        int i = ap_off[a] + s->aidx[a];
+        int32_t bufout = s->ap[i];
+        s->ap[i] = sat16(acc + (bufout >> 1));
+        acc = bufout - acc;
+        if (++s->aidx[a] >= ap_len[a]) s->aidx[a] = 0;
+    }
+    int32_t wet = sat16(acc);
+    int32_t dry = ((int32_t)x * (32768 - s->mix_q15)) >> 15;
+    return sat16(dry + ((wet * s->mix_q15) >> 15));
+}
+
 void trem_q15_init(trem_q15_t *s, float rate, float depth)
 {
     s->phase_inc = (int32_t)(rate * 4294967296.0 / DSP_FS);

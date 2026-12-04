@@ -13,3 +13,7 @@ Pedal_DSP_guitarra_RP2040_netlist (1).json
 # python
 __pycache__/
 *.pyc
+
+# firmware build tree (prebuilt joker_pedal.uf2 is committed)
+firmware/build/
+firmware/build_log.txt

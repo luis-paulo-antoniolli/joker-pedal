@@ -1,0 +1,85 @@
+; Joker Pedal - full-duplex I2S master + MCLK generator (RP2040 PIO0)
+; ------------------------------------------------------------------
+; Pin map (from hardware/netlist.json):
+;   GPIO9  = ADC_DOUT (PCM1808, in)     GPIO12 = DAC_DIN (PCM5102A, out)
+;   GPIO10 = BCK, GPIO11 = LRCK         (consecutive -> 2-bit side-set)
+;   GPIO8  = MCLK (PCM1808 slave mode needs 256*fs)
+;
+; Timing (sys_clk = 125 MHz):
+;   i2s_duplex SM: 4 cycles per BCK period  -> clkdiv 10+44/256
+;   i2s_mclk   SM: 2 cycles per MCLK period -> clkdiv  5+22/256
+;   => BCK = 3.0722 MHz, LRCK = 48.003 kHz, MCLK = 12.2888 MHz
+;   MCLK/BCK ratio is EXACTLY 4 (both dividers from the same crystal),
+;   which the PCM1808 requires in slave mode. fs error vs 48 kHz: +64 ppm.
+;
+; I2S format: 32-bit slots, 24-bit data MSB-first, LRCK transitions one
+; BCK before the MSB (Philips). TX word = q15 << 16, RX q15 = word >> 16.
+;
+; Instruction pattern follows the proven arduino-pico / MicroPython RP2040
+; I2S timing (out on falling edge, in on rising edge, side-set carries
+; BCK+LRCK so the bit loop never stalls).
+
+.program i2s_mclk
+mclk_loop:
+    set pins, 1
+    set pins, 0
+    ; wrap
+
+.program i2s_duplex
+.side_set 2                        ; bit0 = BCK, bit1 = LRCK
+; Y = bits-2 = 30. OSR/ISR: MSB-first, autopull/autopush threshold 32.
+    in pins, 1        side 0b01    ; ISR phase alignment (see audio.c pre-shift)
+.wrap_target
+    mov x, y          side 0b01
+left1:
+    out pins, 1       side 0b00 [1] ; BCK falls: drive DAC_DIN
+    in pins, 1        side 0b01     ; BCK rises: sample ADC_DOUT
+    jmp x--, left1     side 0b01
+    out pins, 1       side 0b10 [1] ; left LSB; LRCK rises (1 BCK before right MSB)
+    in pins, 1        side 0b11
+    mov x, y          side 0b11
+right1:
+    out pins, 1       side 0b10 [1]
+    in pins, 1        side 0b11
+    jmp x--, right1    side 0b11
+    out pins, 1       side 0b00 [1] ; right LSB; LRCK falls
+    in pins, 1        side 0b01
+.wrap
+
+% c-sdk {
+static inline void i2s_mclk_program_init(PIO pio, uint sm, uint offset, uint pin) {
+    pio_gpio_init(pio, pin);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin, 1, true);
+    pio_sm_config c = i2s_mclk_program_get_default_config(offset);
+    sm_config_set_set_pins(&c, pin, 1);
+    pio_sm_init(pio, sm, offset, &c);
+}
+
+static inline void i2s_duplex_program_init(PIO pio, uint sm, uint offset,
+                                           uint pin_dout, uint pin_din,
+                                           uint pin_bck) {
+    pio_gpio_init(pio, pin_din);
+    pio_gpio_init(pio, pin_dout);
+    pio_gpio_init(pio, pin_bck);
+    pio_gpio_init(pio, pin_bck + 1);
+    gpio_set_pulls(pin_dout, false, true);   // pull-down: ADC DOUT hi-Z after 24 bits
+
+    pio_sm_config c = i2s_duplex_program_get_default_config(offset);
+    sm_config_set_in_pins(&c, pin_dout);
+    sm_config_set_out_pins(&c, pin_din, 1);
+    sm_config_set_sideset_pins(&c, pin_bck);
+    sm_config_set_in_shift(&c, false, true, 32);   // MSB first, autopush
+    sm_config_set_out_shift(&c, false, true, 32);  // MSB first, autopull
+    pio_sm_init(pio, sm, offset, &c);
+
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_dout, 1, false);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_din, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, pin_bck, 2, true);
+
+    pio_sm_exec(pio, sm, pio_encode_set(pio_y, 30));
+    // Align ISR so the first autopush lands exactly on a channel-word boundary
+    // (same pre-shift trick as arduino-pico, issue #2037).
+    pio_sm_exec(pio, sm, pio_encode_in(pio_pins, 32));
+    pio_sm_exec(pio, sm, pio_encode_in(pio_pins, 31));
+}
+%}
